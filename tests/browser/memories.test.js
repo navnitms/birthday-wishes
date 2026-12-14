@@ -1,0 +1,69 @@
+import { test, fixture, assert, assertEqual, until } from './runner.js';
+import { renderMemories } from '../../js/memories.js';
+import { observeReveal } from '../../js/reveal.js';
+import { content } from '../../js/content.js';
+
+function render(c = content, win = window) {
+  const section = fixture('<section></section>').firstElementChild;
+  renderMemories(section, c, win);
+  return { section, q: (s) => section.querySelector(s), qa: (s) => [...section.querySelectorAll(s)] };
+}
+
+test('one strip frame per strip photo, one polaroid per polaroid', () => {
+  const { q, qa } = render();
+  assertEqual(qa('.film-strip img').length, content.memories.strip.length, 'strip frames');
+  assertEqual(qa('figure.polaroid').length, content.memories.polaroids.length, 'polaroids');
+  assertEqual(q('.memories__label').textContent, 'roll 01 / 36', 'label');
+  assertEqual(q('h2.memories__heading').textContent, 'the camera roll', 'heading');
+});
+
+test('polaroids show date stamp, caption and alt text', () => {
+  const { q } = render();
+  const first = content.memories.polaroids[0];
+  assertEqual(q('.polaroid .stamp').textContent, first.date, 'stamp');
+  assertEqual(q('.polaroid figcaption').textContent, first.caption, 'caption');
+  assertEqual(q('.polaroid img').alt, first.alt, 'alt');
+});
+
+test('captions with html characters show literally', () => {
+  const c = structuredClone(content);
+  c.memories.polaroids[0].caption = '<3 & "you"';
+  const { q } = render(c);
+  const cap = q('.polaroid figcaption');
+  assertEqual(cap.textContent, '<3 & "you"', 'caption text');
+  assertEqual(cap.children.length, 0, 'no elements created');
+});
+
+test('a missing photo shows a blank frame', async () => {
+  const c = structuredClone(content);
+  c.memories.polaroids[0].src = 'assets/photos/nope.jpg';
+  const { q } = render(c);
+  const fig = q('figure.polaroid');
+  await until(() => fig.classList.contains('is-missing'));
+});
+
+test('reveal works without IntersectionObserver', () => {
+  const el = fixture('<p></p>').firstElementChild;
+  observeReveal([el], 'x', { IntersectionObserver: undefined, matchMedia: () => ({ matches: false }) });
+  assert(el.classList.contains('x'), 'class added immediately');
+});
+
+// Headless Chrome's virtual clock doesn't reliably run IntersectionObserver after a scroll,
+// so this drives a stand-in observer by hand.
+class FakeObserver {
+  constructor(callback) { this.callback = callback; this.observed = []; FakeObserver.last = this; }
+  observe(el) { this.observed.push(el); }
+  unobserve(el) { this.observed = this.observed.filter((e) => e !== el); }
+  disconnect() { this.observed = []; }
+  enter(el) { this.callback([{ target: el, isIntersecting: true }], this); }
+}
+
+test('a polaroid develops when it comes into view', () => {
+  const { qa } = render(content, { IntersectionObserver: FakeObserver, matchMedia: () => ({ matches: false }) });
+  const [first, second] = qa('figure.polaroid');
+  assertEqual(FakeObserver.last.observed.length, content.memories.polaroids.length, 'every polaroid observed');
+  assert(!first.classList.contains('is-developed'), 'not developed before it is in view');
+  FakeObserver.last.enter(first);
+  assert(first.classList.contains('is-developed'), 'developed once in view');
+  assert(!second.classList.contains('is-developed'), 'others still waiting');
+});

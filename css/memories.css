@@ -1,0 +1,66 @@
+/* "the camera roll" */
+.memories { padding: 56px 24px 28px; }
+.memories__label { margin: 0; font: 12px var(--type); color: var(--ink-soft); }
+.memories__heading { margin: 4px 0 22px; font: italic 400 46px/1 var(--serif); letter-spacing: -0.01em; }
+
+.film-strip {
+  position: relative;
+  margin: 0 -44px;
+  padding: 18px 0;
+  background: #1f1b18;
+  transform: rotate(-2deg);
+}
+.film-strip::before, .film-strip::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: repeating-linear-gradient(90deg, #efe6d6dd 0 7px, transparent 7px 15px);
+}
+.film-strip::before { top: 5px; }
+.film-strip::after { bottom: 5px; }
+.film-strip__track {
+  display: flex;
+  gap: 8px;
+  padding: 0 44px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 44px;
+  scrollbar-width: none;
+}
+.film-strip__track::-webkit-scrollbar { display: none; }
+.film-strip__frame { flex: 0 0 104px; height: 82px; scroll-snap-align: start; background: #2c2622; }
+.film-strip__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.25) saturate(0.85) contrast(0.95);
+}
+
+.polaroids { display: flex; flex-direction: column; gap: 36px; margin-top: 48px; }
+.polaroid {
+  position: relative;
+  width: 74%;
+  margin: 0;
+  padding: 10px 10px 0;
+  background: var(--paper);
+  box-shadow: 0 10px 18px rgba(80, 55, 35, 0.2);
+}
+.polaroid--left { align-self: flex-start; transform: rotate(-2.5deg); }
+.polaroid--right { align-self: flex-end; transform: rotate(2.5deg); }
+.polaroid__photo { position: relative; aspect-ratio: 5 / 4; background: #e9e1d3; }
+.polaroid__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.3) saturate(0.2) brightness(1.35) contrast(0.7);
+  transition: filter 1.2s ease-out;
+}
+.polaroid.is-developed .polaroid__photo img { filter: sepia(0.2) saturate(0.85) contrast(0.95); }
+.polaroid .stamp { right: 10px; bottom: 6px; font-size: 12px; }
+.polaroid figcaption { padding: 8px 4px 12px; font: 27px/1 var(--hand); }
+
+.is-missing img { visibility: hidden; }

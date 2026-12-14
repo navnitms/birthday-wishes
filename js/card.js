@@ -1,16 +1,11 @@
 // The first screen: a hand-made card that opens like a book when tapped.
 
+import { el } from './dom.js';
+
 const STAR_SVG =
   '<svg class="card__star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L24 16 L37 16 L26 24 L30 37 L20 29 L10 37 L14 24 L3 16 L16 16 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const ARROW_SVG =
   '<svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M4 24 C6 16 10 9 16 3 M16 3 L9 5 M16 3 L16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-
-function el(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
 
 function lines(className, items) {
   const p = el('p', className);
