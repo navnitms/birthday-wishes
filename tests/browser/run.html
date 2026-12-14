@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>browser tests</title></head>
+<body>
+<pre id="results">running…</pre>
+<script type="module">
+  import { run, test } from './runner.js';
+  const files = ['./smoke.test.js'];
+  for (const f of files) {
+    try {
+      await import(f);
+    } catch (e) {
+      test(`load ${f}`, () => { throw e; });
+    }
+  }
+  await run();
+</script>
+</body>
+</html>
