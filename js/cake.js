@@ -1,6 +1,8 @@
 // The cake ending: candles you tap (or, later, blow) out, then the finale.
 import { el } from './dom.js';
 import { createCandles } from './lib/candles.js';
+import { createBlowDetector } from './lib/blow.js';
+import { MIC_TUNING } from './mic.js';
 
 const SMOKE_SVG =
   '<svg viewBox="0 0 14 30" aria-hidden="true"><path d="M7 30 C2 24 12 20 7 14 C2 8 11 5 7 0" fill="none" stroke="#9b918a" stroke-width="1.6" stroke-linecap="round"/></svg>';
@@ -68,8 +70,8 @@ function candlePosition(i, n) {
   return 50 + (i - (n - 1) / 2) * spacing;
 }
 
-export function initCake(sectionEl, content, music) {
-  void music; // used once the microphone is added
+// mic: { supported(), open(tuning) } or null for tap-only. schedule: how frames are scheduled.
+export function initCake(sectionEl, content, music, mic = null, { tuning = MIC_TUNING, schedule = (cb) => requestAnimationFrame(cb) } = {}) {
   const n = content.cake.candles;
   const state = createCandles(n);
   sectionEl.classList.add('cake-section');
@@ -90,7 +92,15 @@ export function initCake(sectionEl, content, music) {
   }
   cake.append(...candles);
 
-  const hint = el('p', 'cake__hint', 'tap the candles to blow them out');
+  const TAP_ONLY_HINT = 'tap the candles to blow them out';
+  let micAvailable = Boolean(mic && mic.supported());
+  const hint = el('p', 'cake__hint', micAvailable ? '(or tap the candles)' : TAP_ONLY_HINT);
+  const blowButton = el('button', 'cake__blow', 'blow them out');
+  blowButton.type = 'button';
+  blowButton.hidden = !micAvailable;
+  const listening = el('p', 'cake__listening');
+  listening.append(el('span', 'cake__dot'), 'listening...');
+  listening.hidden = true;
   const relightButton = el('button', 'cake__relight', 'light them again');
   relightButton.type = 'button';
   const finale = el('div', 'cake__finale');
@@ -100,7 +110,15 @@ export function initCake(sectionEl, content, music) {
     relightButton,
   );
 
-  sectionEl.replaceChildren(el('p', 'cake__label', 'one last thing'), el('p', 'cake__prompt', 'make a wish, then blow 🌬'), cake, hint, finale);
+  sectionEl.replaceChildren(
+    el('p', 'cake__label', 'one last thing'),
+    el('p', 'cake__prompt', 'make a wish, then blow 🌬'),
+    cake,
+    blowButton,
+    listening,
+    hint,
+    finale,
+  );
 
   let finaleShown = false;
   function putOut(i) {
@@ -108,6 +126,7 @@ export function initCake(sectionEl, content, music) {
     candles[i].classList.add('is-out');
     if (state.allOut() && !finaleShown) {
       finaleShown = true;
+      blowButton.hidden = true;
       finale.classList.add('is-shown');
       hint.classList.add('is-done');
       document.dispatchEvent(new CustomEvent('cake:finale'));
@@ -120,8 +139,71 @@ export function initCake(sectionEl, content, music) {
     finaleShown = false;
     finale.classList.remove('is-shown');
     hint.classList.remove('is-done');
+    blowButton.hidden = !micAvailable || listening.hidden === false;
   }
   relightButton.addEventListener('click', relight);
+
+  function giveUpOnMic() {
+    micAvailable = false;
+    blowButton.hidden = true;
+    hint.textContent = TAP_ONLY_HINT;
+    hint.classList.add('is-prominent');
+  }
+
+  async function listen() {
+    blowButton.hidden = true;
+    hint.classList.remove('is-prominent');
+    listening.hidden = false;
+    music.pause();
+
+    let handle;
+    try {
+      handle = await mic.open(tuning);
+    } catch {
+      listening.hidden = true;
+      giveUpOnMic();
+      music.resume();
+      return;
+    }
+
+    const detector = createBlowDetector(tuning);
+    let startedAt = null;
+    let lastAt = null;
+    let blowingMs = 0;
+
+    function stop(timedOut) {
+      handle.close();
+      listening.hidden = true;
+      cake.style.setProperty('--lean', '0');
+      music.resume();
+      if (timedOut) {
+        blowButton.hidden = false;
+        hint.classList.add('is-prominent');
+      }
+    }
+
+    function frame(now) {
+      if (startedAt === null) startedAt = lastAt = now;
+      const { phase, strength } = detector.update(handle.readLevel(), now);
+      cake.style.setProperty('--lean', strength.toFixed(3));
+      if (phase === 'blowing') {
+        blowingMs += now - lastAt;
+        while (blowingMs >= tuning.msPerCandle && !state.allOut()) {
+          blowingMs -= tuning.msPerCandle;
+          putOut(state.lit().indexOf(true));
+        }
+      } else {
+        blowingMs = 0;
+      }
+      lastAt = now;
+
+      if (state.allOut()) return stop(false);
+      if (now - startedAt >= tuning.timeoutMs) return stop(true);
+      schedule(frame);
+    }
+    schedule(frame);
+  }
+  blowButton.addEventListener('click', listen);
 
   return { relight };
 }

@@ -99,3 +99,27 @@
 @media (prefers-reduced-motion: reduce) {
   .flame { animation: none; }
 }
+
+/* Blowing into the mic */
+.cake { --lean: 0; }
+.flame { rotate: calc(var(--lean) * -35deg); scale: 1 calc(1 + var(--lean) * 0.4); }
+.cake__blow {
+  margin-top: 24px;
+  padding: 11px 24px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px var(--type);
+  box-shadow: 0 6px 14px rgba(80, 55, 35, 0.16);
+  cursor: pointer;
+}
+.cake__blow:focus-visible { outline: 2px dashed var(--ink-soft); outline-offset: 4px; }
+.cake__blow + .cake__listening + .cake__hint { margin-top: 12px; }
+.cake__listening { display: flex; align-items: center; gap: 8px; margin: 24px 0 0; font: 14px var(--type); color: var(--ink); }
+.cake__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--rust); animation: listen-pulse 1.1s ease-in-out infinite; }
+@keyframes listen-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.7); }
+}
+.cake__hint.is-prominent { font-size: 16px; color: var(--ink); }
