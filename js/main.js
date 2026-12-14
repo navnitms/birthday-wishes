@@ -1,5 +1,6 @@
 import { content } from './content.js';
+import { initCard } from './card.js';
 
-void content;
+initCard(document.querySelector('#card-screen'), content);
 
 window.dispatchEvent(new Event('app:ready'));

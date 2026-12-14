@@ -57,3 +57,13 @@ html.is-locked, html.is-locked body { overflow: hidden; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Orange film-camera date stamp, used on the card and the polaroids. */
+.stamp {
+  position: absolute;
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--stamp);
+  text-shadow: 0 0 4px #ff6a00aa;
+}
