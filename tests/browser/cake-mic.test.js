@@ -74,6 +74,12 @@ test('talking near the phone puts nothing out', async () => {
   assert(qa('.candle').every((c) => !c.classList.contains('is-out')), 'all still lit');
 });
 
+test('a softer steady blow still puts the candles out', async () => {
+  const { q } = setup(fakeMic((t) => (t < 1000 ? 0.01 : 0.62)));
+  q('.cake__blow').click();
+  await until(() => q('.cake__finale').classList.contains('is-shown'), 5000);
+});
+
 test('refused permission falls back to tapping', async () => {
   const { q, qa, music, visible } = setup(fakeMic(() => 0, { reject: true }));
   q('.cake__blow').click();

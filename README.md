@@ -90,7 +90,7 @@ The "blow them out" button listens through the microphone for loud, sustained lo
 | Talking normally | peaks 0.40–0.60 (99% under 0.58) |
 | Blowing like at candles | 0.87–0.97, staying above 0.7 for ~1.4 s |
 
-So `minLevel` is **0.65** (above loud talking, well below a blow), a sound must stay above it for **200 ms** (`sustainMs`), and while it does, a candle goes out every **150 ms** (`msPerCandle`). In the real cake on the Pixel, 10 seconds of talking put nothing out; one blow put out 3 candles and a second puff the other 2. If the room is noisy, the threshold rises to 2.5× the background (`factor`); if nobody manages to blow for 30 seconds (`timeoutMs`), the mic switches off and tapping is suggested.
+First tuned to `minLevel` 0.65 / `sustainMs` 200 / `msPerCandle` 150: in the real cake on the Pixel, 10 seconds of talking put nothing out, one blow put out 3 candles and a second puff the other 2. Then made 10% easier on request: `minLevel` **0.585** (talking peaked at 0.60 but never stayed above 0.585 for 180 ms in the recording), `sustainMs` **180**, `msPerCandle` **135**. If the room is noisy, the threshold rises to 2.5× the background (`factor`); if nobody manages to blow for 30 seconds (`timeoutMs`), the mic switches off and tapping is suggested.
 
 To retune for another phone: serve the folder, open `/tools/mic-tune.html` on it (via `adb reverse` so it's `localhost`), press start, talk, blow, and watch where the bar lands relative to the black line.
 
