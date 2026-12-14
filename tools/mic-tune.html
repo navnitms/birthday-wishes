@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- Mic tuning page (not part of the site). Open on the phone via http://localhost:8000/tools/mic-tune.html
+     with `adb reverse tcp:8000 tcp:8000`. Shows the live level against the threshold so MIC_TUNING can be set. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mic tuning</title>
+<style>
+  body { margin: 0; padding: 18px; font: 15px/1.4 system-ui, sans-serif; background: #efe6d6; color: #3a2e28; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  ol { padding-left: 20px; margin: 6px 0 14px; }
+  button { font: inherit; padding: 10px 18px; border-radius: 999px; border: 1.5px solid #3a2e28; background: #fbf7ef; }
+  .meter { position: relative; height: 34px; margin: 14px 0 6px; background: #fbf7ef; border: 1px solid #cbbba4; }
+  .bar { position: absolute; inset: 0 auto 0 0; width: 0; background: #9aa77f; }
+  .bar.blowing { background: #b5523b; }
+  .thr { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #3a2e28; }
+  .row { display: grid; grid-template-columns: 7.5em 1fr 4em; align-items: center; gap: 8px; margin: 6px 0; }
+  .phase { font-size: 26px; font-weight: 600; margin: 6px 0; }
+  .peaks { font: 13px ui-monospace, monospace; white-space: pre; background: #fbf7ef; padding: 8px; }
+  pre { background: #fbf7ef; padding: 8px; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>mic tuning</h1>
+<ol>
+  <li>Press start, then stay quiet for a second (it learns the room).</li>
+  <li>Talk normally near the phone: the bar should stay left of the black line.</li>
+  <li>Blow at the bottom of the phone like at candles: it should turn red and say BLOWING.</li>
+</ol>
+<button id="start">start mic</button>
+<div class="meter"><div class="bar" id="bar"></div><div class="thr" id="thr"></div></div>
+<div class="phase" id="phase">–</div>
+<div>level <b id="level">0</b> · threshold <b id="threshold">–</b> · strength <b id="strength">0</b></div>
+<div class="peaks" id="peaks">peak in last 3 s: –</div>
+<div id="knobs"></div>
+<p>Current values (send these to Claude):</p>
+<pre id="json"></pre>
+<script type="module">
+  import { browserMic, MIC_TUNING } from '../js/mic.js';
+  import { createBlowDetector } from '../js/lib/blow.js';
+
+  const tuning = { ...MIC_TUNING };
+  const knobs = [
+    ['loHz', 20, 1000, 10], ['hiHz', 200, 4000, 50], ['factor', 1.2, 6, 0.1],
+    ['minLevel', 0.02, 0.8, 0.01], ['sustainMs', 50, 800, 10], ['msPerCandle', 60, 600, 10],
+  ];
+  const $ = (id) => document.getElementById(id);
+  let detector = createBlowDetector(tuning);
+  const showJson = () => { $('json').textContent = JSON.stringify(tuning, null, 2); };
+  for (const [key, min, max, step] of knobs) {
+    const row = document.createElement('label');
+    row.className = 'row';
+    row.innerHTML = `<span>${key}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${tuning[key]}"><output>${tuning[key]}</output>`;
+    row.querySelector('input').addEventListener('input', (e) => {
+      tuning[key] = Number(e.target.value);
+      row.querySelector('output').textContent = tuning[key];
+      detector = createBlowDetector(tuning); // re-learns the room for a second
+      showJson();
+    });
+    $('knobs').append(row);
+  }
+  showJson();
+
+  $('start').addEventListener('click', async () => {
+    $('start').disabled = true;
+    let mic;
+    try {
+      mic = await browserMic.open(tuning);
+    } catch (e) {
+      $('phase').textContent = `mic refused: ${e.message}`;
+      return;
+    }
+    const recent = [];
+    function frame(now) {
+      const level = mic.readLevel();
+      const r = detector.update(level, now);
+      recent.push([now, level]);
+      while (recent.length && now - recent[0][0] > 3000) recent.shift();
+      const peak = Math.max(...recent.map((x) => x[1]));
+      $('bar').style.width = `${Math.min(100, level * 100)}%`;
+      $('bar').classList.toggle('blowing', r.phase === 'blowing');
+      $('thr').style.left = `${detector.threshold() * 100}%`;
+      $('phase').textContent = r.phase.toUpperCase();
+      $('level').textContent = level.toFixed(3);
+      $('threshold').textContent = detector.threshold().toFixed(3);
+      $('strength').textContent = r.strength.toFixed(2);
+      $('peaks').textContent = `peak in last 3 s: ${peak.toFixed(3)}`;
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  });
+</script>
+</body>
+</html>
