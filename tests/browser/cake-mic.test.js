@@ -80,6 +80,21 @@ test('a softer steady blow still puts the candles out', async () => {
   await until(() => q('.cake__finale').classList.contains('is-shown'), 5000);
 });
 
+test('switching away from the page switches the mic off', async () => {
+  const mic = fakeMic(() => 0.01);
+  const { q, music, visible } = setup(mic);
+  q('.cake__blow').click();
+  await until(() => mic.handle);
+  Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
+  try {
+    document.dispatchEvent(new Event('visibilitychange'));
+    await until(() => mic.handle.closed && !visible('.cake__listening'));
+    assertEqual(music.resumes, 1, 'music resumed');
+  } finally {
+    delete document.visibilityState;
+  }
+});
+
 test('refused permission falls back to tapping', async () => {
   const { q, qa, music, visible } = setup(fakeMic(() => 0, { reject: true }));
   q('.cake__blow').click();

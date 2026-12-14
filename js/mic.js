@@ -8,6 +8,7 @@ export const MIC_TUNING = {
   factor: 2.5,
   minLevel: 0.585,
   sustainMs: 180,
+  maxThreshold: 0.8,
   msPerCandle: 135,
   timeoutMs: 30000,
 };

@@ -66,7 +66,7 @@ def main():
             buf[i] += g * buf[i - d]
 
     peak = max(abs(x) for x in buf) or 1.0
-    scale = 0.708 / peak  # -3 dBFS
+    scale = 0.316 / peak  # -10 dBFS: iPhones ignore the page's volume, so the file itself is gentle
     pcm = array.array("h", (int(max(-1.0, min(1.0, x * scale)) * 32767) for x in buf))
 
     with tempfile.TemporaryDirectory() as tmp:

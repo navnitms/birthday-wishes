@@ -1,4 +1,4 @@
-import { test, fixture, assert, assertEqual, until, wait } from './runner.js';
+import { test, fixture, assert, assertEqual, until, wait, loadStyles } from './runner.js';
 import { initCake } from '../../js/cake.js';
 import { launchConfetti } from '../../js/confetti-canvas.js';
 import { content } from '../../js/content.js';
@@ -78,4 +78,37 @@ test('confetti finishes and clears the canvas', async () => {
   ]);
   const ctx = canvas.getContext('2d');
   assertEqual(ctx.getImageData(100, 100, 1, 1).data[3], 0, 'canvas cleared');
+});
+
+test('with many candles each flame is tappable', async () => {
+  await loadStyles('/css/base.css', '/css/cake.css');
+  const c = structuredClone(content);
+  c.cake.candles = 12;
+  const { qa } = setup(c);
+  const candles = qa('.candle');
+  candles[0].scrollIntoView({ block: 'center' });
+  candles.forEach((candle, i) => {
+    const f = candle.querySelector('.flame').getBoundingClientRect();
+    const hit = document.elementFromPoint(f.left + f.width / 2, f.top + f.height / 2);
+    assert(hit && hit.closest('.candle') === candle, `flame ${i} hits candle ${hit && hit.closest('.candle')?.dataset.index}`);
+  });
+});
+
+test('confetti fades out instead of vanishing mid-air', async () => {
+  const canvas = fixture('<canvas width="200" height="400"></canvas>').firstElementChild;
+  const ctx = canvas.getContext('2d');
+  const maxAlpha = () => {
+    const d = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let m = 0;
+    for (let i = 3; i < d.length; i += 4) if (d[i] > m) m = d[i];
+    return m;
+  };
+  const done = launchConfetti(canvas, { reducedMotion: true, schedule: (cb) => setTimeout(() => cb(performance.now()), 16) });
+  await wait(600);
+  const early = maxAlpha();
+  await wait(750);
+  const late = maxAlpha();
+  await done;
+  assert(early > 200, `fully visible early (${early})`);
+  assert(late > 0 && late < 128, `fading near the end (${late})`);
 });

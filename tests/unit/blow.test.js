@@ -62,3 +62,18 @@ test('a sustained blow is detected, and stops when it stops', () => {
   assert.ok(stronger.strength > r.strength);
   assert.equal(d.update(0.02, 1324).phase, 'listening');
 });
+
+test('blowing during the first second does not lock out the blow', () => {
+  const d = createBlowDetector({ minLevel: 0.585, sustainMs: 180 });
+  feed(d, 0.22, 0, 304); // holding the phone
+  feed(d, 0.9, 304, 1008); // started blowing straight away
+  assert.ok(d.threshold() <= 0.8, `threshold ${d.threshold()}`);
+  assert.equal(feed(d, 0.9, 1008, 1300).phase, 'blowing');
+});
+
+test('the threshold never rises out of reach', () => {
+  const d = createBlowDetector({ minLevel: 0.585 });
+  feed(d, 0.95, 0, 1008); // blowing for the whole first second
+  assert.equal(d.threshold(), 0.8);
+  assert.ok(Number.isFinite(d.update(0.95, 1008).strength));
+});

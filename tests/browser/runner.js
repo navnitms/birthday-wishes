@@ -28,6 +28,24 @@ export function loadApp() {
   });
 }
 
+// Loads the site's stylesheets into the test page for layout tests; removed after the test.
+export function loadStyles(...hrefs) {
+  return Promise.all(
+    hrefs.map(
+      (href) =>
+        new Promise((resolve, reject) => {
+          const link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = href;
+          link.onload = resolve;
+          link.onerror = () => reject(new Error(`could not load ${href}`));
+          document.head.append(link);
+          cleanups.push(() => link.remove());
+        }),
+    ),
+  );
+}
+
 export function assert(cond, message) {
   if (!cond) throw new Error(message);
 }

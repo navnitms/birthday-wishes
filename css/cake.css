@@ -18,7 +18,8 @@
   bottom: 63.5%;
   width: 32px;
   height: 84px;
-  margin: 0 0 0 -16px;
+  margin: 0;
+  transform: translateX(-50%);
   padding: 0;
   border: 0;
   background: none;
@@ -26,6 +27,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .candle:focus-visible { outline: 2px dashed var(--ink-soft); outline-offset: 2px; }
+.candle.is-out { pointer-events: none; }
 .candle__stick {
   position: absolute;
   bottom: 0;

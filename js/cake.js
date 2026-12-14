@@ -65,9 +65,13 @@ const CAKE_SVG = `<svg class="cake__drawing" viewBox="0 0 300 260" aria-hidden="
   ${cherries()}
 </svg>`;
 
+// Candles share the middle 36% of the cake; each tap area is as wide as the gap between candles.
+function candleSpacing(n) {
+  return n > 1 ? Math.min(9, 36 / (n - 1)) : 9;
+}
+
 function candlePosition(i, n) {
-  const spacing = n > 1 ? Math.min(9, 36 / (n - 1)) : 0;
-  return 50 + (i - (n - 1) / 2) * spacing;
+  return 50 + (i - (n - 1) / 2) * candleSpacing(n);
 }
 
 // mic: { supported(), open(tuning) } or null for tap-only. schedule: how frames are scheduled.
@@ -85,6 +89,7 @@ export function initCake(sectionEl, content, music, mic = null, { tuning = MIC_T
     b.dataset.index = String(i);
     b.setAttribute('aria-label', `candle ${i + 1} of ${n}`);
     b.style.left = `${candlePosition(i, n)}%`;
+    b.style.width = `min(32px, ${candleSpacing(n)}%)`;
     b.style.setProperty('--delay', `${(i * 0.37) % 1.4}s`);
     b.innerHTML = `<span class="smoke">${SMOKE_SVG}</span><span class="flame"></span><span class="candle__stick"></span>`;
     b.addEventListener('click', () => putOut(i));
@@ -170,8 +175,17 @@ export function initCake(sectionEl, content, music, mic = null, { tuning = MIC_T
     let startedAt = null;
     let lastAt = null;
     let blowingMs = 0;
+    let stopped = false;
+    // A hidden page gets no animation frames, so the timeout would never fire: switch off now.
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') stop(true);
+    };
+    document.addEventListener('visibilitychange', onVisibility);
 
     function stop(timedOut) {
+      if (stopped) return;
+      stopped = true;
+      document.removeEventListener('visibilitychange', onVisibility);
       handle.close();
       listening.hidden = true;
       cake.style.setProperty('--lean', '0');
@@ -183,6 +197,7 @@ export function initCake(sectionEl, content, music, mic = null, { tuning = MIC_T
     }
 
     function frame(now) {
+      if (stopped) return;
       if (startedAt === null) startedAt = lastAt = now;
       const { phase, strength } = detector.update(handle.readLevel(), now);
       cake.style.setProperty('--lean', strength.toFixed(3));

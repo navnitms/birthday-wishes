@@ -5,6 +5,7 @@ export function launchConfetti(canvas, { reducedMotion, schedule = (cb) => reque
   const total = reducedMotion ? 40 : 160;
   const spawnMs = reducedMotion ? 400 : 1500;
   const maxMs = reducedMotion ? 1500 : 5000;
+  const fadeMs = 700; // pieces are still mid-air at the cutoff, so they fade rather than vanish
 
   const dpr = window.devicePixelRatio || 1;
   const width = canvas.clientWidth || canvas.width;
@@ -33,6 +34,7 @@ export function launchConfetti(canvas, { reducedMotion, schedule = (cb) => reque
       pieces = stepPieces(pieces, dt, height);
 
       ctx.clearRect(0, 0, width, height);
+      ctx.globalAlpha = Math.min(1, Math.max(0, (maxMs - elapsed) / fadeMs));
       for (const p of pieces) {
         ctx.save();
         ctx.translate(p.x, p.y);

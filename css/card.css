@@ -105,16 +105,18 @@
 .card__name {
   position: absolute;
   left: 12cqw;
+  right: 8cqw;
   bottom: 13cqw;
   margin: 0;
+  white-space: nowrap;
   font: 21.3cqw/1 var(--hand);
   transform: rotate(-3deg);
 }
 .card__star {
-  position: absolute;
-  right: 10.7cqw;
-  bottom: 14.7cqw;
-  width: 17.3cqw;
+  display: inline-block;
+  width: 0.8em;
+  margin-left: 0.25em;
+  vertical-align: -0.05em;
   transform: rotate(12deg);
 }
 

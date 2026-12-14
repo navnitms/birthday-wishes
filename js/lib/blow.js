@@ -15,10 +15,11 @@ export function bandLevel(freq, sampleRate, fftSize, loHz, hiHz) {
   return count ? sum / (count * 255) : 0;
 }
 
-export function createBlowDetector({ calibrationMs = 1000, factor = 2.5, minLevel = 0.18, sustainMs = 250 } = {}) {
+// The room level is the quietest quarter of the first second, so blowing straight away
+// doesn't count as background; maxThreshold keeps a real blow (0.87–0.97 on a Pixel) reachable.
+export function createBlowDetector({ calibrationMs = 1000, factor = 2.5, minLevel = 0.18, sustainMs = 250, maxThreshold = 0.8 } = {}) {
   let start = null;
-  let ambientSum = 0;
-  let ambientCount = 0;
+  const ambient = [];
   let threshold = minLevel;
   let aboveSince = null;
 
@@ -26,9 +27,9 @@ export function createBlowDetector({ calibrationMs = 1000, factor = 2.5, minLeve
     update(level, nowMs) {
       if (start === null) start = nowMs;
       if (nowMs - start < calibrationMs) {
-        ambientSum += level;
-        ambientCount++;
-        threshold = Math.max(minLevel, (ambientSum / ambientCount) * factor);
+        ambient.push(level);
+        const quiet = [...ambient].sort((a, b) => a - b)[Math.floor((ambient.length - 1) * 0.25)];
+        threshold = Math.min(maxThreshold, Math.max(minLevel, quiet * factor));
         return { phase: 'calibrating', strength: 0 };
       }
       if (level < threshold) {

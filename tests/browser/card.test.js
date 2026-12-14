@@ -1,4 +1,4 @@
-import { test, fixture, assert, assertEqual, wait } from './runner.js';
+import { test, fixture, assert, assertEqual, wait, until, loadStyles } from './runner.js';
 import { initCard } from '../../js/card.js';
 import { content } from '../../js/content.js';
 
@@ -51,4 +51,36 @@ test('Space opens the card from the keyboard', () => {
   const { q } = setup();
   q('.card').dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
   assert(q('.card').classList.contains('is-open'), 'open after Space');
+});
+
+test('opening the page always starts at the top with the card', () => {
+  fixture('<div style="height:3000px"></div>');
+  window.scrollTo(0, 1500);
+  setup();
+  assertEqual(window.scrollY, 0, 'scrolled to the top');
+  assertEqual(history.scrollRestoration, 'manual', 'browser does not restore an old scroll position');
+});
+
+test('real names fit on one line next to the star', async () => {
+  await loadStyles('/css/base.css', '/css/card.css');
+  for (const name of ['Riya', 'Ananya', 'Priyanka', 'Aishwarya Lakshmi']) {
+    const c = structuredClone(content);
+    c.name = name;
+    const section = fixture('<section></section>').firstElementChild;
+    initCard(section, c);
+    await document.fonts.ready;
+    await wait(50);
+    const line = section.querySelector('.card__name');
+    assert(line.querySelector('.card__star'), `${name}: star sits on the name line`);
+    assert(line.scrollWidth <= line.clientWidth + 1, `${name}: fits (${line.scrollWidth} > ${line.clientWidth})`);
+  }
+});
+
+test('a missing cover photo shows a blank frame', async () => {
+  const c = structuredClone(content);
+  c.card.photo = 'assets/photos/nope.jpg';
+  const section = fixture('<section></section>').firstElementChild;
+  initCard(section, c);
+  const photo = section.querySelector('.card__photo');
+  await until(() => photo.classList.contains('is-missing'));
 });

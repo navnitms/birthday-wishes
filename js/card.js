@@ -7,6 +7,16 @@ const STAR_SVG =
 const ARROW_SVG =
   '<svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M4 24 C6 16 10 9 16 3 M16 3 L9 5 M16 3 L16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 
+// Shrinks a one-line element's font until its text fits its width.
+function fitText(node) {
+  node.style.fontSize = '';
+  let size = parseFloat(getComputedStyle(node).fontSize);
+  while (node.scrollWidth > node.clientWidth && size > 8) {
+    size *= 0.92;
+    node.style.fontSize = `${size}px`;
+  }
+}
+
 function lines(className, items) {
   const p = el('p', className);
   for (const item of items) p.append(el('span', 'line', item));
@@ -28,11 +38,13 @@ export function initCard(screenEl, content) {
   const front = el('div', 'card__face card__front');
   const photo = el('div', 'card__photo');
   const img = el('img');
+  img.addEventListener('error', () => photo.classList.add('is-missing'), { once: true });
   img.src = content.card.photo;
   img.alt = content.card.photoAlt;
   photo.append(img, el('span', 'stamp', content.card.dateStamp));
-  front.append(el('span', 'washi'), photo, el('p', 'card__name', `for ${name}`));
-  front.insertAdjacentHTML('beforeend', STAR_SVG);
+  const nameLine = el('p', 'card__name', `for ${name}`);
+  nameLine.insertAdjacentHTML('beforeend', STAR_SVG);
+  front.append(el('span', 'washi'), photo, nameLine);
 
   const back = el('div', 'card__face card__back');
   back.append(lines('card__note', content.card.insideLeft));
@@ -48,6 +60,14 @@ export function initCard(screenEl, content) {
   cue.setAttribute('aria-hidden', 'true');
 
   screenEl.replaceChildren(el('p', 'top-line', content.topLine), card, hint, cue);
+
+  fitText(nameLine);
+  if (document.fonts) document.fonts.ready.then(() => fitText(nameLine));
+  window.addEventListener('resize', () => fitText(nameLine));
+
+  // A reload (or the phone reloading a background tab) must not land below a locked, closed card.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
   document.documentElement.classList.add('is-locked');
 
   let opened = false;

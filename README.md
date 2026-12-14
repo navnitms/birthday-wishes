@@ -34,7 +34,13 @@ The site gives every photo the same faded film look, so mixed photos still look 
 
 ## 3. Swap the song
 
-Put an MP3 in `assets/music/` and change `song.src`. Keep it a few MB at most. It loops, starts quietly when the card is opened, and there's a mute button.
+Put an MP3 in `assets/music/` and change `song.src`. Keep it a few MB at most. It loops, starts when the card is opened, and there's a mute button.
+
+iPhones ignore a web page's volume setting, so the song plays at whatever volume the file itself has. Make it gentle before you add it:
+
+```bash
+ffmpeg -i my-song.mp3 -af loudnorm=I=-23:TP=-2 -b:a 128k assets/music/my-song.mp3
+```
 
 ## 4. Look at it on your computer
 
@@ -65,12 +71,22 @@ scripts/shoot.sh   # screenshots of every part of the page into shots/
 
 ## 7. Put it online
 
-It needs an `https://` address (phones only allow the microphone on secure pages). All of these are free:
+It needs an `https://` address (phones only allow the microphone on secure pages).
 
-- **Netlify Drop:** go to https://app.netlify.com/drop and drag this folder in. You get a link straight away. Private: nothing is published except the site.
-- **Cloudflare Pages:** create a project with "direct upload" and upload this folder. Also private.
-- **GitHub Pages:** works, but on a free account the repository must be **public**, so your photos and letter are visible to anyone on GitHub.
-- **Your own server:** serve this folder as static files behind your Cloudflare tunnel.
+**Upload only the site, not this whole folder.** The project also holds planning notes (`docs/`), tests and tools. Make a clean copy first:
+
+```bash
+scripts/dist.sh        # copies index.html, css/, js/ and assets/ into dist/
+```
+
+Then put `dist/` online. All of these are free:
+
+- **Netlify Drop:** sign in to Netlify first, then go to https://app.netlify.com/drop and drag `dist/` in. (Drops made without an account are temporary and get deleted unless claimed, so don't skip signing in.) Only the files you drop are published.
+- **Cloudflare Pages:** create a project with "direct upload" and upload `dist/`.
+- **GitHub Pages:** works, but on a free account the repository must be **public**, so your photos, letter and the planning notes are visible to anyone on GitHub.
+- **Your own server:** serve `dist/` as static files (with directory listing off) behind your Cloudflare tunnel.
+
+Re-run `scripts/dist.sh` and re-upload after every change.
 
 **One edit at deploy time:** in `index.html`, replace `YOUR-SITE-ADDRESS` (twice, in the link-preview tags) with the real address, e.g. `riya-birthday.netlify.app`. That makes WhatsApp show the preview picture. The preview picture (`assets/preview.jpg`) has no photo or name on purpose, so it never needs remaking. It's rendered from `tools/preview-card.html`:
 

@@ -63,4 +63,3 @@
 .polaroid .stamp { right: 10px; bottom: 6px; font-size: 12px; }
 .polaroid figcaption { padding: 8px 4px 12px; font: 27px/1 var(--hand); }
 
-.is-missing img { visibility: hidden; }
