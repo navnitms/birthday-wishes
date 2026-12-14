@@ -67,3 +67,24 @@ html.is-locked, html.is-locked body { overflow: hidden; }
   color: var(--stamp);
   text-shadow: 0 0 4px #ff6a00aa;
 }
+
+/* Mute button, top-right of the column once the card is open. */
+.music-toggle {
+  position: fixed;
+  top: 14px;
+  right: max(14px, calc(50vw - 220px + 14px));
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgba(80, 55, 35, 0.18);
+  cursor: pointer;
+}
+.music-toggle svg { width: 22px; height: 22px; }
+.music-toggle:focus-visible { outline: 2px dashed var(--ink-soft); outline-offset: 3px; }
