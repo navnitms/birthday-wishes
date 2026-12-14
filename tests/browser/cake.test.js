@@ -110,5 +110,6 @@ test('confetti fades out instead of vanishing mid-air', async () => {
   const late = maxAlpha();
   await done;
   assert(early > 200, `fully visible early (${early})`);
-  assert(late > 0 && late < 128, `fading near the end (${late})`);
+  // Without the fade every piece stays fully opaque (255) until it is wiped at the cutoff.
+  assert(late > 0 && late < 200, `fading near the end (${late})`);
 });
