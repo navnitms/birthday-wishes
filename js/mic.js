@@ -6,9 +6,9 @@ export const MIC_TUNING = {
   loHz: 80,
   hiHz: 800,
   factor: 2.5,
-  minLevel: 0.18,
-  sustainMs: 250,
-  msPerCandle: 180,
+  minLevel: 0.65,
+  sustainMs: 200,
+  msPerCandle: 150,
   timeoutMs: 30000,
 };
 

@@ -79,6 +79,21 @@ google-chrome --headless=new --hide-scrollbars --window-size=1200,630 --screensh
 ffmpeg -y -i /tmp/p.png -q:v 4 assets/preview.jpg
 ```
 
+## Mic tuning
+
+The "blow them out" button listens through the microphone for loud, sustained low-frequency sound (80–800 Hz), which is what blowing on a phone's mic produces. The settings live in `MIC_TUNING` in `js/mic.js`. They were measured on a Pixel 11 with `tools/mic-tune.html` on 14 Dec 2026:
+
+| Sound | Level (0–1) |
+|---|---|
+| Quiet room, phone on a table | ~0.01 |
+| Holding the phone, not talking | 0.20–0.26 |
+| Talking normally | peaks 0.40–0.60 (99% under 0.58) |
+| Blowing like at candles | 0.87–0.97, staying above 0.7 for ~1.4 s |
+
+So `minLevel` is **0.65** (above loud talking, well below a blow), a sound must stay above it for **200 ms** (`sustainMs`), and while it does, a candle goes out every **150 ms** (`msPerCandle`). In the real cake on the Pixel, 10 seconds of talking put nothing out; one blow put out 3 candles and a second puff the other 2. If the room is noisy, the threshold rises to 2.5× the background (`factor`); if nobody manages to blow for 30 seconds (`timeoutMs`), the mic switches off and tapping is suggested.
+
+To retune for another phone: serve the folder, open `/tools/mic-tune.html` on it (via `adb reverse` so it's `localhost`), press start, talk, blow, and watch where the bar lands relative to the black line.
+
 ## Credits
 
 - Placeholder photos: see `assets/photos/CREDITS.md` (free Unsplash photos via Lorem Picsum).

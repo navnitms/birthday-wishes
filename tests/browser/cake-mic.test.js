@@ -66,6 +66,14 @@ test('a quiet room puts out nothing', async () => {
   assert(qa('.candle').every((c) => !c.classList.contains('is-out')), 'all still lit');
 });
 
+// Levels measured on a Pixel 11 (tools/mic-tune.html): talking peaked at 0.60, blowing at 0.88–0.97.
+test('talking near the phone puts nothing out', async () => {
+  const { q, qa } = setup(fakeMic((t) => (t < 1000 ? 0.01 : 0.55 + 0.05 * Math.sin(t / 40))));
+  q('.cake__blow').click();
+  await wait(2500);
+  assert(qa('.candle').every((c) => !c.classList.contains('is-out')), 'all still lit');
+});
+
 test('refused permission falls back to tapping', async () => {
   const { q, qa, music, visible } = setup(fakeMic(() => 0, { reject: true }));
   q('.cake__blow').click();
