@@ -20,6 +20,9 @@ export const content = {
     photo: 'assets/photos/cover.jpg',
     // A short description of that photo, read out by screen readers.
     photoAlt: 'Thalleee in sunglasses, holding wildflowers',
+    // The handwritten line on the front of the card, shown exactly as written.
+    // Leave it '' to show "for <name>" instead.
+    frontText: 'For PannaT',
     // The orange date stamp in the photo's corner, film-camera style: 'YY MM DD.
     dateStamp: "'24 12 16",
     // The handwritten lines on the inside-left page of the card, one line per item.

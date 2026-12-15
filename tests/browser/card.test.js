@@ -11,7 +11,7 @@ function setup() {
 test('card shows the name, top line and cover photo', () => {
   const { q } = setup();
   assertEqual(q('.top-line').textContent, content.topLine, 'top line');
-  assertEqual(q('.card__name').textContent, `for ${content.name.toLowerCase()}`, 'name');
+  assertEqual(q('.card__name').textContent, content.card.frontText || `for ${content.name.toLowerCase()}`, 'name');
   assert(q('.card__front img').src.endsWith('assets/photos/cover.jpg'), 'cover src');
   assertEqual(q('.card__front img').alt, content.card.photoAlt, 'cover alt');
   assertEqual(q('.card__front .stamp').textContent, "'24 12 16", 'date stamp');
@@ -83,4 +83,21 @@ test('a missing cover photo shows a blank frame', async () => {
   initCard(section, c);
   const photo = section.querySelector('.card__photo');
   await until(() => photo.classList.contains('is-missing'));
+});
+
+test('the card front can show its own words, exactly as written', () => {
+  const c = structuredClone(content);
+  c.card.frontText = 'For PannaT';
+  const section = fixture('<section></section>').firstElementChild;
+  initCard(section, c);
+  assertEqual(section.querySelector('.card__name').textContent, 'For PannaT', 'front text');
+  assert(section.querySelector('.card__inside').textContent.includes(`happy birthday, ${c.name.toLowerCase()} ✶`), 'inside still uses the name');
+});
+
+test('without its own words the card front says for and the name', () => {
+  const c = structuredClone(content);
+  c.card.frontText = '';
+  const section = fixture('<section></section>').firstElementChild;
+  initCard(section, c);
+  assertEqual(section.querySelector('.card__name').textContent, `for ${c.name.toLowerCase()}`, 'default front text');
 });

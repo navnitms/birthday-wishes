@@ -42,7 +42,7 @@ export function initCard(screenEl, content) {
   img.src = content.card.photo;
   img.alt = content.card.photoAlt;
   photo.append(img, el('span', 'stamp', content.card.dateStamp));
-  const nameLine = el('p', 'card__name', `for ${name}`);
+  const nameLine = el('p', 'card__name', content.card.frontText || `for ${name}`);
   nameLine.insertAdjacentHTML('beforeend', STAR_SVG);
   front.append(el('span', 'washi'), photo, nameLine);
 

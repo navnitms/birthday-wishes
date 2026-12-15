@@ -14,6 +14,7 @@ Open `js/content.js`. Every field has a comment above it. In short:
 | `topLine` | The small line above the card |
 | `revealAt` | Until this local time on your friend's phone, a countdown shows instead of the card (`''` = no countdown) |
 | `card.photo`, `card.photoAlt` | The photo taped on the card, and a short description of it |
+| `card.frontText` | The handwritten line on the card's front, exactly as written (`''` = "for <name>") |
 | `card.dateStamp` | The orange date stamp on that photo, like `'24 12 16` |
 | `card.insideLeft` | The handwritten lines inside the card, one per line |
 | `memories.strip` | Small photos in the film strip (as many as you like) |
