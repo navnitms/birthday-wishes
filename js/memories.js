@@ -11,6 +11,18 @@ function photo(src, alt, frame) {
   return img;
 }
 
+// A polaroid frame follows its photo's shape, between 3:4 (tall) and 4:3 (wide).
+function shapeFrame(frame, img) {
+  img.addEventListener(
+    'load',
+    () => {
+      const ratio = Math.min(4 / 3, Math.max(3 / 4, img.naturalWidth / img.naturalHeight));
+      frame.style.aspectRatio = String(ratio);
+    },
+    { once: true },
+  );
+}
+
 export function renderMemories(sectionEl, content, win = window) {
   const m = content.memories;
   sectionEl.classList.add('memories');
@@ -28,7 +40,9 @@ export function renderMemories(sectionEl, content, win = window) {
   m.polaroids.forEach((p, i) => {
     const fig = el('figure', `polaroid polaroid--${i % 2 ? 'right' : 'left'}`);
     const pic = el('div', 'polaroid__photo');
-    pic.append(photo(p.src, p.alt, fig), el('span', 'stamp', p.date));
+    const img = photo(p.src, p.alt, fig);
+    shapeFrame(pic, img);
+    pic.append(img, el('span', 'stamp', p.date));
     fig.append(pic, el('figcaption', '', p.caption));
     polaroids.append(fig);
   });

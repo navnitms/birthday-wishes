@@ -19,12 +19,12 @@ export const content = {
     // The photo taped to the front of the card. A square-ish photo works best.
     photo: 'assets/photos/cover.jpg',
     // A short description of that photo, read out by screen readers.
-    photoAlt: 'Thalleee in sunglasses, holding wildflowers',
+    photoAlt: 'a smiling selfie',
     // The handwritten line on the front of the card, shown exactly as written.
     // Leave it '' to show "for <name>" instead.
     frontText: 'For PannaT',
     // The orange date stamp in the photo's corner, film-camera style: 'YY MM DD.
-    dateStamp: "'24 12 16",
+    dateStamp: "'26 12 16",
     // The handwritten lines on the inside-left page of the card, one line per item.
     insideLeft: ['okay so', 'i made you', 'a thing...'],
   },
@@ -36,20 +36,20 @@ export const content = {
     heading: 'the camera roll',
     // Small photos in the film strip. Add or remove items; the strip scrolls sideways if needed.
     strip: [
-      { src: 'assets/photos/strip-1.jpg', alt: 'friends jumping into a pool at sunset' },
-      { src: 'assets/photos/strip-2.jpg', alt: 'a cup of coffee on a red table' },
-      { src: 'assets/photos/strip-3.jpg', alt: 'yellow trams on an old street' },
-      { src: 'assets/photos/strip-4.jpg', alt: 'a hot air balloon against the sky' },
-      { src: 'assets/photos/strip-5.jpg', alt: 'walking through a busy market street' },
+      { src: "assets/photos/strip-1.jpg", alt: "a white piano in a lavender field" },
+      { src: "assets/photos/strip-2.jpg", alt: "standing at the rail of a boat at sea" },
+      { src: "assets/photos/strip-3.jpg", alt: "holding a big bouquet of flowers" },
+      { src: "assets/photos/strip-4.jpg", alt: "smiling with eyes closed, holding a drawing" },
     ],
-    // The bigger polaroid photos. Each has a date stamp and a short handwritten caption.
+    // The bigger polaroid photos, top to bottom. Each frame takes its photo's shape.
+    // date: the orange stamp, like "'24 08 02" ('' for none). caption: the handwritten line under it.
     polaroids: [
-      { src: 'assets/photos/polaroid-1.jpg', alt: 'a rocky beach with waves', date: "'23 08 02", caption: 'goa, 2023' },
-      { src: 'assets/photos/polaroid-2.jpg', alt: 'a crowded café counter', date: "'24 01 14", caption: 'that long chai break' },
-      { src: 'assets/photos/polaroid-3.jpg', alt: 'a sparkler glowing in the dark', date: "'24 11 01", caption: 'that diwali, sparklers' },
-      { src: 'assets/photos/polaroid-4.jpg', alt: 'paddling a canoe on a lake', date: "'24 10 05", caption: 'sunday, no plans' },
-      { src: 'assets/photos/polaroid-5.jpg', alt: 'sunset over a field of tall grass', date: "'25 03 22", caption: 'golden hour, again' },
-      { src: 'assets/photos/polaroid-6.jpg', alt: 'looking out over the sea', date: "'25 06 09", caption: 'the long way home' },
+      { src: "assets/photos/polaroid-1.jpg", alt: "two friends in caps taking a selfie", date: '', caption: '' },
+      { src: "assets/photos/polaroid-2.jpg", alt: "two friends in sarees", date: '', caption: '' },
+      { src: "assets/photos/polaroid-3.jpg", alt: "two friends in a garden at night", date: '', caption: '' },
+      { src: "assets/photos/polaroid-4.jpg", alt: "two friends smiling together indoors", date: '', caption: '' },
+      { src: "assets/photos/polaroid-5.jpg", alt: "four friends standing together", date: '', caption: '' },
+      { src: "assets/photos/polaroid-6.jpg", alt: "a group of friends outdoors", date: '', caption: '' },
     ],
   },
 

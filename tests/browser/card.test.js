@@ -14,7 +14,7 @@ test('card shows the name, top line and cover photo', () => {
   assertEqual(q('.card__name').textContent, content.card.frontText || `for ${content.name.toLowerCase()}`, 'name');
   assert(q('.card__front img').src.endsWith('assets/photos/cover.jpg'), 'cover src');
   assertEqual(q('.card__front img').alt, content.card.photoAlt, 'cover alt');
-  assertEqual(q('.card__front .stamp').textContent, "'24 12 16", 'date stamp');
+  assertEqual(q('.card__front .stamp').textContent, content.card.dateStamp, 'date stamp');
   assert(q('.card__back').textContent.includes('okay so'), 'inside left');
   assert(q('.card__inside').textContent.includes(`happy birthday, ${content.name.toLowerCase()} ✶`), 'inside right greeting');
   assert(q('.card__inside').textContent.includes("keep scrolling, there's more ↓"), 'inside right hint');

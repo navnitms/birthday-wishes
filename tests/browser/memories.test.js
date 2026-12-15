@@ -1,4 +1,4 @@
-import { test, fixture, assert, assertEqual, until } from './runner.js';
+import { test, fixture, assert, assertEqual, until, loadStyles } from './runner.js';
 import { renderMemories } from '../../js/memories.js';
 import { observeReveal } from '../../js/reveal.js';
 import { content } from '../../js/content.js';
@@ -66,4 +66,30 @@ test('a polaroid develops when it comes into view', () => {
   FakeObserver.last.enter(first);
   assert(first.classList.contains('is-developed'), 'developed once in view');
   assert(!second.classList.contains('is-developed'), 'others still waiting');
+});
+
+function imageDataUrl(width, height) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  canvas.getContext('2d').fillRect(0, 0, width, height);
+  return canvas.toDataURL('image/png');
+}
+
+test('each polaroid takes the shape of its photo', async () => {
+  await loadStyles('/css/base.css', '/css/memories.css');
+  const c = structuredClone(content);
+  c.memories.polaroids = [
+    { src: imageDataUrl(30, 40), alt: 'tall', date: '', caption: '' },
+    { src: imageDataUrl(40, 30), alt: 'wide', date: '', caption: '' },
+    { src: imageDataUrl(20, 60), alt: 'very tall', date: '', caption: '' },
+  ];
+  const { qa } = render(c);
+  const frames = qa('.polaroid__photo');
+  await until(() => frames.every((f) => f.style.aspectRatio !== ''));
+  const ratio = (f) => f.offsetWidth / f.offsetHeight; // layout size, ignoring the polaroid's tilt
+  const near = (a, b) => Math.abs(a - b) < 0.02;
+  assert(near(ratio(frames[0]), 0.75), `tall photo gets a 3:4 frame (${ratio(frames[0]).toFixed(3)})`);
+  assert(near(ratio(frames[1]), 4 / 3), `wide photo gets a 4:3 frame (${ratio(frames[1]).toFixed(3)})`);
+  assert(near(ratio(frames[2]), 0.75), `very tall photo is cropped to 3:4 (${ratio(frames[2]).toFixed(3)})`);
 });
