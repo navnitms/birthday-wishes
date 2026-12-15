@@ -10,7 +10,7 @@ Open `js/content.js`. Every field has a comment above it. In short:
 
 | Field | What it is |
 |---|---|
-| `name` | Your friend's name (shown in lowercase: "for riya", "dear riya,") |
+| `name` | Your friend's name (shown in lowercase: "for hannah", "dear hannah,") |
 | `topLine` | The small line above the card |
 | `revealAt` | Until this local time on your friend's phone, a countdown shows instead of the card (`''` = no countdown) |
 | `card.photo`, `card.photoAlt` | The photo taped on the card, and a short description of it |

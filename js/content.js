@@ -3,8 +3,8 @@
 // Photo paths are relative to the project folder (put your photos in assets/photos/).
 
 export const content = {
-  // Your friend's name. It's shown in lowercase on the page ("for riya", "dear riya,").
-  name: 'Riya',
+  // Your friend's name. It's shown in lowercase on the page ("for hannah", "dear hannah,").
+  name: 'Hannah',
 
   // The small typewriter line above the card.
   topLine: 'dec 16 · a small thing i made you',
@@ -19,7 +19,7 @@ export const content = {
     // The photo taped to the front of the card. A square-ish photo works best.
     photo: 'assets/photos/cover.jpg',
     // A short description of that photo, read out by screen readers.
-    photoAlt: 'Riya in sunglasses, holding wildflowers',
+    photoAlt: 'Hannah in sunglasses, holding wildflowers',
     // The orange date stamp in the photo's corner, film-camera style: 'YY MM DD.
     dateStamp: "'24 12 16",
     // The handwritten lines on the inside-left page of the card, one line per item.
@@ -49,7 +49,7 @@ export const content = {
   },
 
   letter: {
-    // Your message, one paragraph per item. "dear riya," is added above it automatically.
+    // Your message, one paragraph per item. "dear hannah," is added above it automatically.
     // These are placeholders: replace them with your own words.
     paragraphs: [
       "okay, so i'm not great at saying this kind of thing out loud, so i made you a small website instead. very normal behaviour, i know.",

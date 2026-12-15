@@ -46,7 +46,7 @@ test('finale appears once all candles are out and fires once', async () => {
     await wait(50);
     assertEqual(counter.count, 1, 'finale count');
     assertEqual(q('.cake__wish').textContent, 'make a wish ✶', 'wish');
-    assertEqual(q('.cake__closing').textContent, 'happy birthday, riya. — [your name]', 'closing');
+    assertEqual(q('.cake__closing').textContent, `happy birthday, ${content.name.toLowerCase()}. — ${content.letter.signOff}`, 'closing');
   } finally {
     counter.stop();
   }

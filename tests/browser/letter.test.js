@@ -10,7 +10,7 @@ function render(c = content) {
 
 test('letter has greeting, every paragraph and the sign-off', () => {
   const { q, qa } = render();
-  assertEqual(q('.letter__greeting').textContent, 'dear riya,', 'greeting');
+  assertEqual(q('.letter__greeting').textContent, `dear ${content.name.toLowerCase()},`, 'greeting');
   assertEqual(qa('.letter__para').length, content.letter.paragraphs.length, 'paragraph count');
   assertEqual(q('.letter__signoff').textContent, '— [your name]', 'sign-off');
 });
