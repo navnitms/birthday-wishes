@@ -78,7 +78,7 @@ scripts/shoot.sh   # screenshots of every part of the page into shots/
 
 It needs an `https://` address (phones only allow the microphone on secure pages).
 
-**Upload only the site, not this whole folder.** The project also holds planning notes (`docs/`), tests and tools. Make a clean copy first:
+**Upload only the site, not this whole folder.** The project also holds tests and tools (and, on your computer only, the planning notes in `docs/`). Make a clean copy first:
 
 ```bash
 scripts/dist.sh        # copies index.html, css/, js/ and assets/ into dist/
@@ -93,7 +93,9 @@ Then put `dist/` online. All of these are free:
 
 Re-run `scripts/dist.sh` and re-upload after every change.
 
-**One edit at deploy time:** in `index.html`, replace `YOUR-SITE-ADDRESS` (twice, in the link-preview tags) with the real address, e.g. `riya-birthday.netlify.app`. That makes WhatsApp show the preview picture. The preview picture (`assets/preview.jpg`) has no photo or name on purpose, so it never needs remaking. It's rendered from `tools/preview-card.html`:
+**This repo already deploys itself to GitHub Pages:** every push to `main` runs `.github/workflows/pages.yml`, which publishes only the `scripts/dist.sh` files to https://navnitms.github.io/birthday-wishes/. Note that the repository itself is public, so your photos and letter are readable on GitHub once you commit them.
+
+**If you host it somewhere else:** in `index.html`, change the address in the two link-preview tags (`og:image`, `og:url`) to the new one. That makes WhatsApp show the preview picture. The preview picture (`assets/preview.jpg`) has no photo or name on purpose, so it never needs remaking. It's rendered from `tools/preview-card.html`:
 
 ```bash
 google-chrome --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=/tmp/p.png tools/preview-card.html
