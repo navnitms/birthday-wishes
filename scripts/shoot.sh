@@ -24,7 +24,7 @@ shoot() {
   echo "shots/$out"
 }
 
-for s in closed open memories letter cake finale; do shoot "$s" 412 915 "$s-412.png"; done
+for s in countdown closed open memories letter cake finale; do shoot "$s" 412 915 "$s-412.png"; done
 shoot closed 360 740 closed-360.png
 shoot open 360 740 open-360.png
 shoot closed 1440 900 closed-1440.png

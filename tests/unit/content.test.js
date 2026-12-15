@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { content } from '../../js/content.js';
+import { parseRevealAt } from '../../js/lib/countdown.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -29,4 +30,9 @@ test('every file the content points to exists', () => {
     content.song.src,
   ];
   for (const p of paths) assert.ok(existsSync(resolve(root, p)), `missing file: ${p}`);
+});
+
+test('reveal time is empty or a valid local date and time', () => {
+  assert.ok(content.revealAt === '' || parseRevealAt(content.revealAt) !== null, `revealAt: ${content.revealAt}`);
+  assert.equal(content.revealAt, '2026-12-16T00:00:00');
 });

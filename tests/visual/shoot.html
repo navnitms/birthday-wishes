@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<!-- Drives the site into one state for a screenshot: shoot.html?state=closed|open|memories|letter|cake|finale
+<!-- Drives the site into one state for a screenshot: shoot.html?state=countdown|closed|open|memories|letter|cake|finale
+     (countdown only shows before the reveal time; every other state uses ?preview to skip it).
      Used by scripts/shoot.sh. Headless Chrome's virtual clock runs neither scroll reveals nor
      requestAnimationFrame, so this page forces the revealed state and swaps in timer-driven frames. -->
 <html lang="en">
 <head><meta charset="utf-8"><style>html, body { margin: 0; overflow: hidden; } iframe { display: block; width: 100vw; height: 100vh; border: 0; }</style></head>
 <body>
-<iframe id="site" src="/index.html"></iframe>
+<iframe id="site"></iframe>
 <script>
   const state = new URLSearchParams(location.search).get('state') || 'closed';
   const frame = document.getElementById('site');
+  frame.src = state === 'countdown' ? '/index.html' : '/index.html?preview';
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   frame.addEventListener('load', async () => {
     const doc = frame.contentDocument;
@@ -16,7 +18,7 @@
     win.requestAnimationFrame = (cb) => win.setTimeout(() => cb(win.performance.now()), 16);
     doc.querySelectorAll('.polaroid').forEach((el) => el.classList.add('is-developed'));
     doc.querySelectorAll('.letter__para').forEach((el) => el.classList.add('is-shown'));
-    if (state === 'closed') return;
+    if (state === 'closed' || state === 'countdown') return;
     doc.querySelector('.card').click();
     await wait(1400);
     const section = { memories: '#memories', letter: '#letter', cake: '#cake', finale: '#cake' }[state];

@@ -12,6 +12,7 @@ Open `js/content.js`. Every field has a comment above it. In short:
 |---|---|
 | `name` | Your friend's name (shown in lowercase: "for riya", "dear riya,") |
 | `topLine` | The small line above the card |
+| `revealAt` | Until this local time on your friend's phone, a countdown shows instead of the card (`''` = no countdown) |
 | `card.photo`, `card.photoAlt` | The photo taped on the card, and a short description of it |
 | `card.dateStamp` | The orange date stamp on that photo, like `'24 12 16` |
 | `card.insideLeft` | The handwritten lines inside the card, one per line |
@@ -23,6 +24,10 @@ Open `js/content.js`. Every field has a comment above it. In short:
 | `song.src` | The music file |
 
 Text is always shown as plain text, so `<3`, `&` and quotes are fine.
+
+### The countdown
+
+Before `revealAt` (16 Dec 2026, 00:00 by default) the link shows a countdown, "not yet ✶", using the clock on your friend's phone. At that moment it switches to the card by itself. To see the real page yourself before then, add `?preview` to the link (e.g. `…/birthday-wishes/?preview`).
 
 ## 2. Swap in your photos
 

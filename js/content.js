@@ -9,6 +9,11 @@ export const content = {
   // The small typewriter line above the card.
   topLine: 'dec 16 · a small thing i made you',
 
+  // Until this moment (local time on your friend's phone) the page shows a countdown instead of the card.
+  // Format 'YYYY-MM-DDTHH:MM:SS'. Use '' to show the card straight away.
+  // You can always skip the countdown yourself by adding ?preview to the link.
+  revealAt: '2026-12-16T00:00:00',
+
   card: {
     // The photo taped to the front of the card. A square-ish photo works best.
     photo: 'assets/photos/cover.jpg',
