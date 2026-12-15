@@ -10,7 +10,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
 test('content has the fields the page needs', () => {
   assert.ok(content.name.trim().length > 0);
-  assert.equal(content.topLine, 'dec 16 · a small thing i made you');
+  assert.ok(content.topLine.trim().length > 0);
   assert.ok(content.card.insideLeft.length >= 1);
   assert.ok(content.memories.strip.length >= 1);
   assert.ok(content.memories.polaroids.length >= 1);

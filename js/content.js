@@ -7,7 +7,7 @@ export const content = {
   name: 'Thalleee',
 
   // The small typewriter line above the card.
-  topLine: 'dec 16 · a small thing i made you',
+  topLine: 'dec 16 • a small thing I made for you',
 
   // Until this moment (local time on your friend's phone) the page shows a countdown instead of the card.
   // Format 'YYYY-MM-DDTHH:MM:SS'. Use '' to show the card straight away.
