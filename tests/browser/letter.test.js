@@ -10,9 +10,27 @@ function render(c = content) {
 
 test('letter has greeting, every paragraph and the sign-off', () => {
   const { q, qa } = render();
-  assertEqual(q('.letter__greeting').textContent, `dear ${content.name.toLowerCase()},`, 'greeting');
+  assertEqual(q('.letter__greeting').textContent, content.letter.greeting || `dear ${content.name.toLowerCase()},`, 'greeting');
   assertEqual(qa('.letter__para').length, content.letter.paragraphs.length, 'paragraph count');
-  assertEqual(q('.letter__signoff').textContent, `— ${content.letter.signOff}`, 'sign-off');
+  assertEqual(q('.letter__signoff').textContent, `~${content.letter.signOff}`, 'sign-off');
+});
+
+test('letter uses its own opening and closing lines when given', () => {
+  const c = structuredClone(content);
+  c.letter.greeting = 'Happy Birthday, you! ❤️';
+  c.letter.closing = 'With truckloads of ❤️';
+  const { q } = render(c);
+  assertEqual(q('.letter__greeting').textContent, 'Happy Birthday, you! ❤️', 'own greeting');
+  assertEqual(q('.letter__closing').textContent, 'With truckloads of ❤️', 'closing line');
+});
+
+test('without its own opening the letter starts with dear and the name', () => {
+  const c = structuredClone(content);
+  c.letter.greeting = '';
+  c.letter.closing = '';
+  const { q } = render(c);
+  assertEqual(q('.letter__greeting').textContent, `dear ${c.name.toLowerCase()},`, 'default greeting');
+  assertEqual(q('.letter__closing'), null, 'no closing line');
 });
 
 test('paragraphs with html characters show literally', () => {

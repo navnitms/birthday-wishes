@@ -51,15 +51,24 @@ export const content = {
   },
 
   letter: {
-    // Your message, one paragraph per item. "dear thalleee," is added above it automatically.
-    // These are placeholders: replace them with your own words.
+    // The letter's own first line. Leave it '' to start with "dear <name>," instead.
+    greeting: "Happy Birthday, Thalle! ❤️🫂",
+    // Your message, one paragraph per item.
     paragraphs: [
-      "okay, so i'm not great at saying this kind of thing out loud, so i made you a small website instead. very normal behaviour, i know.",
-      'i still think about goa: you somehow found the one café that was still open at 2am, and then fell asleep in the cab before we had even left the street.',
-      'and that never-ending chai break, when we were meant to be working and instead solved nothing at all but laughed the whole time. easily one of the best bits of this year.',
-      "so, happy birthday. i hope this year is kind to you, that the plans you're excited about actually happen, and that there's plenty of good food, good people and long weekends along the way.",
+      "I honestly don't know where to start. Sometimes I think about how coincidentally we met and how that one random friendship has become such an important part of my life.",
+      "You know you're not just a friend to me. You're more like an elder sister whom I can approach for literally anything and everything. Be it when I'm having a bad day, when I'm confused about something, when I have a problem to solve or even when something really good happens, you're always one call or message away. I know I can just come to you and tell you whatever is going on in my mind. And somehow, you always have something to say, some solution or some advice that makes things better🥹",
+      "One thing I really want you to know is how much you've influenced me. You've always been that person who keeps motivating me to do better, learn more, grow and never settle for less. I genuinely don't think I would have pushed myself to switch jobs and explore better opportunities the way I did if you hadn't constantly motivated me. You kept reminding me that I was capable of much more, and I'm really grateful to have someone who pushes me to become a better version of myself.",
+      "And of course, my personal, unpaid beauty consultant! 😂 I don't think I have ever bought a skincare product or any beauty-related thing without consulting you first. Every single time, I know you'll do your research, compare things and give me your expert opinion. 😂 And I love how we both are equally particular about keeping things pretty and aesthetic. It's such a small thing, but I love having someone who gets these little things just like I do.",
+      "I also love how we never miss sharing our life updates. Literally everything, from the biggest decisions in life to the most random little things, has to be shared. Even with you being in Canada for the past two years, I never really feel like you're that far away. You're still such a constant part of my everyday life.",
+      "And it's not just you, it's you and Aadi. Both of you have become such a family to me. Our little gang of four, you, Kadappuram, Vivek and me, is something I'll always cherish. I genuinely miss having you around, but I'm so happy that distance hasn't changed what we share.",
+      "I don't know if I tell you this enough, but I'm genuinely so lucky to have you in my life. Thank you for being my support system, for listening to all my nonsense, for correcting me when needed, for pushing me when I'm not pushing myself enough and for being there through all the little and big things.",
+      "On your birthday, I just wish that life gives you back all the happiness and goodness that you bring into other people's lives. I hope you achieve everything you wish for, keep growing, keep smiling and always have reasons to be happy.",
+      "And yes, even though you're one year older, you'll always be my birthday twin! 😂❤️",
+      "Love you so much, Thallee. Wouldn't trade this bond for anything. ❤️",
     ],
-    // Your name, written as the handwritten sign-off at the end of the letter.
+    // A line just above your handwritten name. Leave it '' for none.
+    closing: "With truckloads of ❤️",
+    // Your name, handwritten at the end of the letter ("~AmmaB") and in the cake's closing line.
     signOff: 'AmmaB',
   },
 

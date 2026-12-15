@@ -6,11 +6,10 @@ export function renderLetter(sectionEl, content) {
   sectionEl.classList.add('letter-section');
   const paper = el('div', 'letter');
   const paras = content.letter.paragraphs.map((text) => el('p', 'letter__para', text));
-  paper.append(
-    el('p', 'letter__greeting', `dear ${content.name.toLowerCase()},`),
-    ...paras,
-    el('p', 'letter__signoff', `— ${content.letter.signOff}`),
-  );
+  const { greeting, closing, signOff } = content.letter;
+  paper.append(el('p', 'letter__greeting', greeting || `dear ${content.name.toLowerCase()},`), ...paras);
+  if (closing) paper.append(el('p', 'letter__closing', closing));
+  paper.append(el('p', 'letter__signoff', `~${signOff}`));
   sectionEl.replaceChildren(paper);
   observeReveal(paras, 'is-shown');
 }
