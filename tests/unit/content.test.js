@@ -34,5 +34,4 @@ test('every file the content points to exists', () => {
 
 test('reveal time is empty or a valid local date and time', () => {
   assert.ok(content.revealAt === '' || parseRevealAt(content.revealAt) !== null, `revealAt: ${content.revealAt}`);
-  assert.equal(content.revealAt, '2026-12-16T00:00:00');
 });

@@ -27,7 +27,7 @@ Text is always shown as plain text, so `<3`, `&` and quotes are fine.
 
 ### The countdown
 
-Before `revealAt` (16 Dec 2026, 00:00 by default) the link shows a countdown, "not yet ✶", using the clock on your friend's phone. At that moment it switches to the card by itself. To see the real page yourself before then, add `?preview` to the link (e.g. `…/birthday-wishes/?preview`).
+Before `revealAt` the link shows a countdown, "not yet ✶", using the clock on your friend's phone. **It's paused right now** (`revealAt: ''`); to turn it back on, set `revealAt: '2026-12-16T00:00:00'` in `js/content.js` and push. At that moment it switches to the card by itself. To see the real page yourself before then, add `?preview` to the link (e.g. `…/birthday-wishes/?preview`).
 
 ## 2. Swap in your photos
 
