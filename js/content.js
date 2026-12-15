@@ -30,8 +30,8 @@ export const content = {
   },
 
   memories: {
-    // The small label above the heading.
-    label: 'roll 01 / 36',
+    // The small label above the heading ('' for none).
+    label: '',
     // The big heading of the photo section.
     heading: 'the camera roll',
     // Small photos in the film strip. Add or remove items; the strip scrolls sideways if needed.

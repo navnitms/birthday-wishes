@@ -13,7 +13,7 @@ test('one strip frame per strip photo, one polaroid per polaroid', () => {
   const { q, qa } = render();
   assertEqual(qa('.film-strip img').length, content.memories.strip.length, 'strip frames');
   assertEqual(qa('figure.polaroid').length, content.memories.polaroids.length, 'polaroids');
-  assertEqual(q('.memories__label').textContent, 'roll 01 / 36', 'label');
+  assertEqual(q('.memories__label')?.textContent ?? '', content.memories.label, 'label');
   assertEqual(q('h2.memories__heading').textContent, 'the camera roll', 'heading');
 });
 
@@ -92,4 +92,12 @@ test('each polaroid takes the shape of its photo', async () => {
   assert(near(ratio(frames[0]), 0.75), `tall photo gets a 3:4 frame (${ratio(frames[0]).toFixed(3)})`);
   assert(near(ratio(frames[1]), 4 / 3), `wide photo gets a 4:3 frame (${ratio(frames[1]).toFixed(3)})`);
   assert(near(ratio(frames[2]), 0.75), `very tall photo is cropped to 3:4 (${ratio(frames[2]).toFixed(3)})`);
+});
+
+test('an empty label shows nothing above the heading', () => {
+  const c = structuredClone(content);
+  c.memories.label = '';
+  const { q } = render(c);
+  assertEqual(q('.memories__label'), null, 'no label element');
+  assertEqual(q('h2.memories__heading').textContent, c.memories.heading, 'heading still there');
 });

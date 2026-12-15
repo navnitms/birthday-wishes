@@ -47,6 +47,7 @@ export function renderMemories(sectionEl, content, win = window) {
     polaroids.append(fig);
   });
 
-  sectionEl.replaceChildren(el('p', 'memories__label', m.label), el('h2', 'memories__heading', m.heading), strip, polaroids);
+  sectionEl.replaceChildren(el('h2', 'memories__heading', m.heading), strip, polaroids);
+  if (m.label) sectionEl.prepend(el('p', 'memories__label', m.label));
   observeReveal([...polaroids.children], 'is-developed', win);
 }
