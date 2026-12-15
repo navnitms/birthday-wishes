@@ -44,12 +44,12 @@ export const content = {
     // The bigger polaroid photos, top to bottom. Each frame takes its photo's shape.
     // date: the orange stamp, like "'24 08 02" ('' for none). caption: the handwritten line under it.
     polaroids: [
-      { src: "assets/photos/polaroid-1.jpg", alt: "two friends in caps taking a selfie", date: '', caption: '' },
-      { src: "assets/photos/polaroid-2.jpg", alt: "two friends in sarees", date: '', caption: '' },
-      { src: "assets/photos/polaroid-3.jpg", alt: "two friends in a garden at night", date: '', caption: '' },
-      { src: "assets/photos/polaroid-4.jpg", alt: "two friends smiling together indoors", date: '', caption: '' },
-      { src: "assets/photos/polaroid-5.jpg", alt: "four friends standing together", date: '', caption: '' },
-      { src: "assets/photos/polaroid-6.jpg", alt: "a group of friends outdoors", date: '', caption: '' },
+      { src: "assets/photos/polaroid-1.jpg", alt: "two friends in caps taking a selfie", date: '', caption: "Girls tripppp!!" },
+      { src: "assets/photos/polaroid-2.jpg", alt: "two friends in sarees", date: '', caption: "Kinfra Onam" },
+      { src: "assets/photos/polaroid-3.jpg", alt: "two friends in a garden at night", date: '', caption: "Outing before the fly!" },
+      { src: "assets/photos/polaroid-4.jpg", alt: "two friends smiling together indoors", date: '', caption: "Couples goals!❤️" },
+      { src: "assets/photos/polaroid-5.jpg", alt: "four friends standing together", date: '', caption: "Default gang for Onam!!" },
+      { src: "assets/photos/polaroid-6.jpg", alt: "a group of friends outdoors", date: '', caption: "Poovar karakkam!!🚘" },
     ],
   },
 
