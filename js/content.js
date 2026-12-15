@@ -3,8 +3,8 @@
 // Photo paths are relative to the project folder (put your photos in assets/photos/).
 
 export const content = {
-  // Your friend's name. It's shown in lowercase on the page ("for hannah", "dear hannah,").
-  name: 'Hannah',
+  // Your friend's name. It's shown in lowercase on the page ("for thalleee", "dear thalleee,").
+  name: 'Thalleee',
 
   // The small typewriter line above the card.
   topLine: 'dec 16 · a small thing i made you',
@@ -19,7 +19,7 @@ export const content = {
     // The photo taped to the front of the card. A square-ish photo works best.
     photo: 'assets/photos/cover.jpg',
     // A short description of that photo, read out by screen readers.
-    photoAlt: 'Hannah in sunglasses, holding wildflowers',
+    photoAlt: 'Thalleee in sunglasses, holding wildflowers',
     // The orange date stamp in the photo's corner, film-camera style: 'YY MM DD.
     dateStamp: "'24 12 16",
     // The handwritten lines on the inside-left page of the card, one line per item.
@@ -45,11 +45,13 @@ export const content = {
       { src: 'assets/photos/polaroid-2.jpg', alt: 'a crowded café counter', date: "'24 01 14", caption: 'that long chai break' },
       { src: 'assets/photos/polaroid-3.jpg', alt: 'a sparkler glowing in the dark', date: "'24 11 01", caption: 'that diwali, sparklers' },
       { src: 'assets/photos/polaroid-4.jpg', alt: 'paddling a canoe on a lake', date: "'24 10 05", caption: 'sunday, no plans' },
+      { src: 'assets/photos/polaroid-5.jpg', alt: 'sunset over a field of tall grass', date: "'25 03 22", caption: 'golden hour, again' },
+      { src: 'assets/photos/polaroid-6.jpg', alt: 'looking out over the sea', date: "'25 06 09", caption: 'the long way home' },
     ],
   },
 
   letter: {
-    // Your message, one paragraph per item. "dear hannah," is added above it automatically.
+    // Your message, one paragraph per item. "dear thalleee," is added above it automatically.
     // These are placeholders: replace them with your own words.
     paragraphs: [
       "okay, so i'm not great at saying this kind of thing out loud, so i made you a small website instead. very normal behaviour, i know.",
@@ -58,7 +60,7 @@ export const content = {
       "so, happy birthday. i hope this year is kind to you, that the plans you're excited about actually happen, and that there's plenty of good food, good people and long weekends along the way.",
     ],
     // Your name, written as the handwritten sign-off at the end of the letter.
-    signOff: '[your name]',
+    signOff: 'AmmaB',
   },
 
   cake: {

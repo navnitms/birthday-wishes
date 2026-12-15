@@ -14,3 +14,5 @@ Placeholder photos from [Lorem Picsum](https://picsum.photos), which serves free
 | polaroid-2.jpg | 395 | Dogancan Ozturan | https://unsplash.com/photos/94taEmdowRw |
 | polaroid-3.jpg | 407 | Kelley Bozarth | https://unsplash.com/photos/n6vS3xlnsCc |
 | polaroid-4.jpg | 1011 | Roberto Nickson | https://unsplash.com/photos/7BjmDICVloE |
+| polaroid-5.jpg | 65 | Alexander Shustov | https://unsplash.com/photos/2FrX56QL7P8 |
+| polaroid-6.jpg | 1005 | Matthew Wiebe | https://unsplash.com/photos/tBtuxtLvAZs |
